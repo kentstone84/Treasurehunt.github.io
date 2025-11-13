@@ -2,45 +2,54 @@
 <html lang="en" dir="ltr">
   <head>
     <meta charset="utf-8">
-    <title>Treasure Hunt</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="King Tut's Tomb - An interactive treasure hunt game themed around ancient Egypt">
+    <title>King Tut's Tomb - Treasure Hunt Game</title>
+    <link rel="stylesheet" href="treasurehunt.css">
   </head>
   <body>
-    <link rel="stylesheet" href="treasurehunt.css">
-    <center>   <h1 id="top">King Tut's Tomb</h1>
- <img src="http://albertis-window.com/wp-content/uploads/2012/06/King-Tut-Funerary-Mask-c.-1327-BC.jpg" height="200px" alt="Sarcophogus">
-   <h3>List of Rules</h3>
-    <hr>
-    <div>
-      <p>1. Click the boxes to reveal what's on the map</p>
-      <p>2. If you click on the Mummy, you lose</p>
-      <p>3. If you click on the Diamond, you win</p>
-      <p>4. If you click on Sand hourclock, you can continue</p>
-    </div>
-    <br>
- <button name="Start" onclick="location.reload()">Start Game</button>
-<br><br>
- <table border=1>
-   <div class="fade-in-text">
-   <h2>Watch out for the <p1>CuRsE</p1>.</h2>
-</div>
-      <br><br><br>
-     <tr>
-       <td id=0 onclick="imgChanger(0)"><h1 class="tut">🥻</h1></td>
-       <td id=1 onclick="imgChanger(1)"><h1 class="tut">🥻</h1></td>
-       <td id=2 onclick="imgChanger(2)"><h1 class="tut">🥻</h1></td>
-     </tr>
-     <tr>
-       <td id=3 onclick="imgChanger(3)"><h1 class="tut">🥻</h1></td>
-        <td id=4 onclick="imgChanger(4)"><h1 class="tut">🥻</h1></td>
-       <td id=5 onclick="imgChanger(5)"><h1 class="tut">🥻</h1></td>
-     </tr>
-     <tr>
-       <td id=6 onclick="imgChanger(6)"><h1 class="tut">🥻</h1></td>
-        <td id=7 onclick="imgChanger(7)"><h1 class="tut">🥻</h1></td>
-       <td id=8 onclick="imgChanger(8)"><h1 class="tut">🥻</h1></td>
-     </tr>
-   </table>
-      <footer></footer> </center>
-      <script type="text/javascript" src="treasurehunt.js"></script>
+    <main>
+      <h1 id="top">King Tut's Tomb</h1>
+      <img src="http://albertis-window.com/wp-content/uploads/2012/06/King-Tut-Funerary-Mask-c.-1327-BC.jpg" height="200" alt="King Tut's Funerary Mask">
+      <h2>List of Rules</h2>
+      <hr>
+      <div class="rules">
+        <ul>
+          <li>Click the boxes to reveal what's on the map</li>
+          <li>If you click on the Mummy, you lose</li>
+          <li>If you click on the Diamond, you win</li>
+          <li>If you click on the Sand hourglass, you can continue</li>
+        </ul>
+      </div>
+
+      <button name="Start" onclick="location.reload()">Start Game</button>
+
+      <div class="fade-in-text">
+        <h2>Watch out for the <span class="curse-text">CuRsE</span>.</h2>
+      </div>
+
+      <table class="game-board">
+        <tr>
+          <td id="0" onclick="imgChanger(0)"><span class="tile-emoji">🥻</span></td>
+          <td id="1" onclick="imgChanger(1)"><span class="tile-emoji">🥻</span></td>
+          <td id="2" onclick="imgChanger(2)"><span class="tile-emoji">🥻</span></td>
+        </tr>
+        <tr>
+          <td id="3" onclick="imgChanger(3)"><span class="tile-emoji">🥻</span></td>
+          <td id="4" onclick="imgChanger(4)"><span class="tile-emoji">🥻</span></td>
+          <td id="5" onclick="imgChanger(5)"><span class="tile-emoji">🥻</span></td>
+        </tr>
+        <tr>
+          <td id="6" onclick="imgChanger(6)"><span class="tile-emoji">🥻</span></td>
+          <td id="7" onclick="imgChanger(7)"><span class="tile-emoji">🥻</span></td>
+          <td id="8" onclick="imgChanger(8)"><span class="tile-emoji">🥻</span></td>
+        </tr>
+      </table>
+
+      <footer>
+        <p>&copy; 2024 King Tut's Tomb Treasure Hunt</p>
+      </footer>
+    </main>
+    <script src="treasurehunt.js"></script>
   </body>
 </html>
