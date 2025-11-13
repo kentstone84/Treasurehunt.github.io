@@ -1,25 +1,40 @@
 // Connect HTML to JS
 // alert("You're connected!")
 
-// function appleChanger
-// takes an id of an apple on the HTML page from an on click
-// and changes the HTML element that the ID represents to an emoji
-// var zombie = Math.floor(Math.random() * 8 )
+// Initialize random positions for the diamond (win) and zombie (lose)
+let zombie = Math.floor(Math.random() * 9);
+let diamond = Math.floor(Math.random() * 9);
+
+// Ensure zombie and diamond are in different positions
+while (diamond === zombie) {
+  diamond = Math.floor(Math.random() * 9);
+}
+
+// Function to handle tile clicks
+// Takes an id from the clicked tile and reveals what's underneath
 const imgChanger = (id) => {
-  // Generate new random numbers for zombie and diamond if they are equal
-  if (diamond === zombie) {
-    zombie = Math.floor(Math.random() * 8);
-    diamond = Math.floor(Math.random() * 8);
+
+  // Get the tile element
+  const tile = document.getElementById(id);
+
+  // Change the tile content based on what's underneath
+  if (diamond === id) {
+    tile.innerHTML = '<span class="tile-emoji">💎</span>';
+    setTimeout(() => {
+      alert("Congratulations! You found the treasure and won!");
+    }, 100);
+  } else if (zombie === id) {
+    tile.innerHTML = '<span class="tile-emoji">🧟‍♂️</span>';
+    setTimeout(() => {
+      alert("Oh no! The mummy's curse got you! You lost!");
+    }, 100);
+  } else {
+    tile.innerHTML = '<span class="tile-emoji">⌛</span>';
   }
 
-  // Change HTML element based on id
-  if (diamond === id) {
-    document.getElementById(id).innerHTML = "💎";
-    alert("Congratulations! You won!");
-  } else if (zombie === id) {
-    document.getElementById(id).innerHTML = "🧟‍♂️";
-    alert("Oh no! You lost!");
-  } else {
-    document.getElementById(id).innerHTML = "⌛";
-  }
+  // Add a visual feedback effect
+  tile.style.transform = "scale(0.95)";
+  setTimeout(() => {
+    tile.style.transform = "scale(1)";
+  }, 150);
 };
